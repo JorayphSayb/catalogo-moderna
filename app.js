@@ -505,21 +505,72 @@ document.getElementById('atasOverlay').addEventListener('click', (e) => {
 });
 
 // ==========================================
-// MODAL GUIA PNLD
+// MODAL GUIA PNLD (PDF.js)
 // ==========================================
+let guiaPdfDoc = null;
+let guiaPageNum = 1;
+let guiaRendering = false;
+
+function guiaRenderPage(num) {
+  guiaRendering = true;
+  guiaPdfDoc.getPage(num).then(page => {
+    const canvas = document.getElementById('guiaCanvas');
+    const ctx = canvas.getContext('2d');
+    const wrap = document.querySelector('.guia-canvas-wrap');
+    const wrapWidth = wrap.clientWidth - 32;
+    const viewport = page.getViewport({ scale: 1 });
+    const scale = wrapWidth / viewport.width;
+    const scaled = page.getViewport({ scale });
+    canvas.width = scaled.width;
+    canvas.height = scaled.height;
+    page.render({ canvasContext: ctx, viewport: scaled }).promise.then(() => {
+      guiaRendering = false;
+      document.getElementById('guiaPageInfo').textContent =
+        `Página ${num} de ${guiaPdfDoc.numPages}`;
+    });
+  });
+}
+
+function guiaLoadPdf() {
+  if (guiaPdfDoc) { guiaRenderPage(guiaPageNum); return; }
+  const raw = atob(GUIA_PDF_B64);
+  const arr = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+  pdfjsLib.getDocument({ data: arr }).promise.then(doc => {
+    guiaPdfDoc = doc;
+    guiaRenderPage(guiaPageNum);
+  });
+}
+
 document.getElementById('guiaBtn').addEventListener('click', () => {
   document.getElementById('guiaOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+  // Pequeno delay para o modal estar visível antes de renderizar
+  setTimeout(guiaLoadPdf, 100);
 });
+
 document.getElementById('guiaClose').addEventListener('click', () => {
   document.getElementById('guiaOverlay').classList.remove('open');
   document.body.style.overflow = '';
 });
+
 document.getElementById('guiaOverlay').addEventListener('click', (e) => {
   if (e.target.id === 'guiaOverlay') {
     document.getElementById('guiaOverlay').classList.remove('open');
     document.body.style.overflow = '';
   }
+});
+
+document.getElementById('guiaPrevPage').addEventListener('click', () => {
+  if (guiaPageNum <= 1 || guiaRendering) return;
+  guiaPageNum--;
+  guiaRenderPage(guiaPageNum);
+});
+
+document.getElementById('guiaNextPage').addEventListener('click', () => {
+  if (!guiaPdfDoc || guiaPageNum >= guiaPdfDoc.numPages || guiaRendering) return;
+  guiaPageNum++;
+  guiaRenderPage(guiaPageNum);
 });
 
 renderCatalog('todas');
