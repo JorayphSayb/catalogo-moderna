@@ -123,7 +123,7 @@ const CATALOG = [
       {
         label: "5º ano",
         disciplines: [
-          { name: "Português",         key: "portugues",      url: "https://drive.google.com/file/d/1UFO_wsLoZO7APb9eK2Ogq7D-T-3vWTld/view?usp=drive_link", aiUrl: "https://moderna.com.br/escola-publica/pnld/portugues/buriti-raizes-portugues/html?volume=5&ai-chat=1" },
+          { name: "Português",         key: "portugues",      url: "https://drive.google.com/drive/folders/1r4wdVxdsCodOAGVWKJjbAzfDM5T0CpVt", aiUrl: "https://moderna.com.br/escola-publica/pnld/portugues/buriti-raizes-portugues/html?volume=5&ai-chat=1" },
           { name: "Matemática",        key: "matematica",     url: "https://drive.google.com/file/d/14Gs11C5m4UxnhjwxnB_6OlA-lyUHC4EE/view?usp=drive_link", aiUrl: "https://moderna.com.br/escola-publica/pnld/matematica/buriti-raizes-matematica/html?volume=5&ai-chat=1" },
           { name: "Ciências",          key: "ciencias",       url: "https://drive.google.com/file/d/1Sm7jgC1ODzw4m3cvauoP_yUXBtU14c71/view?usp=drive_link", aiUrl: "https://moderna.com.br/escola-publica/pnld/ciencias/buriti-raizes-ciencias/html?volume=3&ai-chat=1" },
           { name: "História",          key: "historia",       url: "https://drive.google.com/file/d/12o5VcM4MAod2gSJ-C7_oLcLF45EqFnRA/view?usp=drive_link", aiUrl: "https://moderna.com.br/escola-publica/pnld/historia/buriti-raizes-historia/html?volume=3&ai-chat=1" },
